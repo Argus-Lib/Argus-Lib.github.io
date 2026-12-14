@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Argus — Security by design, not by obscurity</title>
+  <meta name="description" content="Argus is an umbrella of open, self-hostable, polyglot security-defense projects — CAPTCHA, WAF, rate limiting, bot detection, CSRF, security headers and more — verified against shared conformance vectors." />
+  <meta name="theme-color" content="#070b14" />
+  <meta property="og:title" content="Argus — Security by design, not by obscurity" />
+  <meta property="og:description" content="Open, self-hostable security-defense projects. One repo per defense category, one isolated directory per language, shared conformance vectors." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://argus-lib.github.io/" />
+  <meta property="og:image" content="https://argus-lib.github.io/assets/argus.svg" />
+  <link rel="icon" href="assets/argus.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- backdrop -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+    <div class="bg-glow bg-glow-c"></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Argus home">
+        <img src="assets/argus.svg" width="34" height="34" alt="" />
+        <span class="brand-name">Argus<span class="brand-dim">-Lib</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#captcha">CAPTCHA</a>
+        <a href="#principles">Principles</a>
+        <a href="#start">Get started</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Argus-Lib" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-badge reveal">
+          <span class="dot"></span> Apache-2.0 · Self-hostable · Polyglot
+        </div>
+        <h1 class="hero-title reveal">
+          Security by design,<br />
+          <span class="grad">not by obscurity.</span>
+        </h1>
+        <p class="hero-lead reveal">
+          Argus — the hundred-eyed watchman — is an umbrella of open, self-hostable
+          security-defense projects. One repo per defense category. One isolated
+          directory per language. Every port verified against shared conformance vectors.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#projects">
+            Explore projects
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Argus-Lib" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="hero-terminal reveal" role="img" aria-label="Terminal: cloning captcha and running make conformance">
+          <div class="term-bar">
+            <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
+            <span class="term-title">~/argus</span>
+          </div>
+          <pre class="term-body"><code><span class="c-prompt">$</span> git clone https://github.com/Argus-Lib/captcha &amp;&amp; cd captcha
+<span class="c-prompt">$</span> make conformance
+<span class="c-ok">✓</span> node      <span class="c-dim">vectors 42/42</span>
+<span class="c-ok">✓</span> python    <span class="c-dim">vectors 42/42</span>
+<span class="c-ok">✓</span> go        <span class="c-dim">vectors 42/42</span>
+<span class="c-ok">✓</span> rust      <span class="c-dim">vectors 42/42</span>
+<span class="c-ok">✓</span> php       <span class="c-dim">vectors 42/42</span>
+<span class="c-ok">✓</span> ruby      <span class="c-dim">vectors 42/42</span>
+<span class="c-ok">✓</span> cpp       <span class="c-dim">vectors 42/42</span>
+<span class="c-accent">all ports agree — byte-for-byte</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat reveal"><div class="stat-num" data-count="15">15</div><div class="stat-label">defense projects</div></div>
+        <div class="stat reveal"><div class="stat-num" data-count="9">9</div><div class="stat-label">languages</div></div>
+        <div class="stat reveal"><div class="stat-num" data-count="7">7</div><div class="stat-label">verified ports in core projects</div></div>
+        <div class="stat reveal"><div class="stat-num">0</div><div class="stat-label">mandatory SaaS</div></div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why Argus</span>
+          <h2>Defense you can read, fork and verify.</h2>
+          <p class="section-sub">Safety comes from keys, cryptography and server-side enforcement — never from hiding the implementation.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.6 3.4 7.9 8 9 4.6-1.1 8-4.4 8-9V6l-8-3Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5L15.5 10"/></svg></div>
+            <h3>Composable</h3>
+            <p>Category = repo, language = sub-directory. Adopt one piece, skip the rest. Version and release each project independently.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg></div>
+            <h3>Self-hostable</h3>
+            <p>No mandatory SaaS. Bring your own keys, your own infra, your own storage — memory, Redis or custom, injected by config.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5 5.5 16 8 18.5 5 21.5M15 11.5l3.5-3.5-2.5-2.5 3-3"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 8l8 8M16 8l-8 8" opacity=".35"/></svg></div>
+            <h3>Polyglot, one contract</h3>
+            <p>Node, Python, Go, Rust, PHP, Ruby, C++ — each port is isolated and must replay the same <code>spec/vectors</code> byte-for-byte.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5 3.5 6v6c0 5 3.6 8.4 8.5 9.5 4.9-1.1 8.5-4.5 8.5-9.5V6L12 2.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 8v4.5M12 16h.01"/></svg></div>
+            <h3>Correct by design</h3>
+            <p>Fail closed. Constant-time secret comparisons. No secrets in logs. Per-language parity enforced by shared conformance vectors.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+            <h3>Honest limits</h3>
+            <p>Every project documents what it defends and what it explicitly does not. A heuristic is not a cryptographic boundary — and we say so.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m8 9 2.5 3L8 15M13 15h3"/></svg></div>
+            <h3>Pluggable storage</h3>
+            <p><code>@argus/store</code> defines a <code>KeyValueStore</code>: an in-memory default, Redis or a custom backend — never hard-wired.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Catalogue</span>
+          <h2>Every defense category, its own repo.</h2>
+          <p class="section-sub">Filter by domain or status. Each project lives at <code>github.com/Argus-Lib/&lt;name&gt;</code>.</p>
+        </div>
+
+        <div class="filters reveal" role="tablist" aria-label="Filter projects">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">All <span class="count">15</span></button>
+          <button class="chip" data-filter="stable" role="tab" aria-selected="false">Stable <span class="count">8</span></button>
+          <button class="chip" data-filter="core" role="tab" aria-selected="false">Core web <span class="count">5</span></button>
+          <button class="chip" data-filter="traffic" role="tab" aria-selected="false">Traffic <span class="count">3</span></button>
+          <button class="chip" data-filter="identity" role="tab" aria-selected="false">Identity <span class="count">1</span></button>
+          <button class="chip" data-filter="ops" role="tab" aria-selected="false">Ops &amp; supply chain <span class="count">6</span></button>
+          <button class="chip" data-filter="scaffold" role="tab" aria-selected="false">Scaffold <span class="count">4</span></button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+
+          <!-- captcha -->
+          <article class="project featured reveal" data-tags="all stable core">
+            <div class="project-top">
+              <div class="project-icon"><img src="assets/argus.svg" width="28" height="28" alt="" /></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span><span class="badge">Human verification</span></div>
+            </div>
+            <h3 class="project-name">captcha</h3>
+            <p class="project-desc">Cross-platform human verification with PoW, slider, image and behavioral challenges. Two interchangeable API servers (Node + Rust), a standalone admin console, an inline web SDK, and an operator CLI.</p>
+            <div class="project-tags">
+              <span class="tag">Node</span><span class="tag">Rust</span><span class="tag">Web SDK</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">+7 ports</span>
+            </div>
+            <a class="project-link" href="https://github.com/Argus-Lib/captcha" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- waf -->
+          <article class="project reveal" data-tags="all stable core">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h18M8 3v18M16 3v18"/></svg></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span></div>
+            </div>
+            <h3 class="project-name">waf</h3>
+            <p class="project-desc">OWASP-style request inspection and blocking with anomaly scoring. Catches SQLi, XSS, RCE, path traversal, LFI and SSRF payloads.</p>
+            <div class="project-tags"><span class="tag">7 verified ports</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/waf" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- csrf -->
+          <article class="project reveal" data-tags="all stable core">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span></div>
+            </div>
+            <h3 class="project-name">csrf</h3>
+            <p class="project-desc">Cross-site request forgery protection: signed double-submit cookies and synchronizer tokens with constant-time comparison.</p>
+            <div class="project-tags"><span class="tag">7 verified ports</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/csrf" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- security-headers -->
+          <article class="project reveal" data-tags="all stable core">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 9h16M8 9v10"/></svg></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span></div>
+            </div>
+            <h3 class="project-name">security-headers</h3>
+            <p class="project-desc">CSP, HSTS, COOP/COEP and permissions-policy builder — defends against XSS, clickjacking, MIME sniffing, downgrade and XS-Leaks.</p>
+            <div class="project-tags"><span class="tag">6 verified ports</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/security-headers" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- input-validation -->
+          <article class="project reveal" data-tags="all core scaffold">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m5 8 4 4-4 4M12 16h7"/></svg></div>
+              <div class="project-badges"><span class="badge badge-wip">Scaffold</span></div>
+            </div>
+            <h3 class="project-name">input-validation</h3>
+            <p class="project-desc">Schema validation, output encoding and canonicalization. Defends against XSS, SQLi, NoSQL, command and template injection.</p>
+            <div class="project-tags"><span class="tag">Scaffold</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/input-validation" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- rate-limit -->
+          <article class="project reveal" data-tags="all stable traffic">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span></div>
+            </div>
+            <h3 class="project-name">rate-limit</h3>
+            <p class="project-desc">Token bucket, fixed window and sliding window over a pluggable store. Throttles brute force, API abuse, scraping and floods.</p>
+            <div class="project-tags"><span class="tag">7 verified ports</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/rate-limit" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- bot-detection -->
+          <article class="project reveal" data-tags="all stable traffic">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a7 7 0 0 1 7 7c0 5-3 8-7 11-4-3-7-6-7-11a7 7 0 0 1 7-7ZM9.5 10a2.5 2.5 0 0 1 5 0M12 12.5V15"/></svg></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span></div>
+            </div>
+            <h3 class="project-name">bot-detection</h3>
+            <p class="project-desc">Device fingerprint plus behavioral risk scoring to flag automation, headless browsers and fraud rings.</p>
+            <div class="project-tags"><span class="tag">6 verified ports</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/bot-detection" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- ddos -->
+          <article class="project reveal" data-tags="all traffic scaffold">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 14a8 8 0 0 1 16 0M4 14v4M20 14v4M7 18h2M15 18h2M12 4v4"/></svg></div>
+              <div class="project-badges"><span class="badge badge-wip">Scaffold</span></div>
+            </div>
+            <h3 class="project-name">ddos</h3>
+            <p class="project-desc">L7 DoS guards: slowloris detection, request-flood limits, size caps and cache-busting defenses.</p>
+            <div class="project-tags"><span class="tag">Scaffold</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/ddos" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- auth -->
+          <article class="project reveal" data-tags="all identity scaffold">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+              <div class="project-badges"><span class="badge badge-wip">Scaffold</span></div>
+            </div>
+            <h3 class="project-name">auth</h3>
+            <p class="project-desc">Authentication and sessions: Argon2 hashing, TOTP multi-factor, token forgery protection and session fixation guards.</p>
+            <div class="project-tags"><span class="tag">Scaffold</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/auth" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- audit-log -->
+          <article class="project reveal" data-tags="all stable ops">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 10 12 5l9 5-9 5-9-5ZM3 15l9 5 9-5"/></svg></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span></div>
+            </div>
+            <h3 class="project-name">audit-log</h3>
+            <p class="project-desc">Tamper-evident, hash-chained append-only audit log. Defends against log tampering and repudiation.</p>
+            <div class="project-tags"><span class="tag">6 verified ports</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/audit-log" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- secrets-scan -->
+          <article class="project reveal" data-tags="all stable ops">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m11 12 9-9M17 6l2 2M14 9l2 2"/></svg></div>
+              <div class="project-badges"><span class="badge badge-live">Stable</span></div>
+            </div>
+            <h3 class="project-name">secrets-scan</h3>
+            <p class="project-desc">Entropy-based plus vendor-pattern scanners for leaked API keys, tokens and passwords in repos, logs and CI artifacts.</p>
+            <div class="project-tags"><span class="tag">6 verified ports</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/secrets-scan" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- dependency-scan -->
+          <article class="project reveal" data-tags="all ops scaffold">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 3 8v8l9 5 9-5V8l-9-5ZM12 12 3 8M12 12l9-4M12 12v9"/></svg></div>
+              <div class="project-badges"><span class="badge badge-wip">Scaffold</span></div>
+            </div>
+            <h3 class="project-name">dependency-scan</h3>
+            <p class="project-desc">Software-composition analysis for vulnerable and outdated dependencies and known-CVE packages.</p>
+            <div class="project-tags"><span class="tag">Scaffold</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/dependency-scan" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- store -->
+          <article class="project reveal" data-tags="all ops">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+              <div class="project-badges"><span class="badge badge-std">Library</span></div>
+            </div>
+            <h3 class="project-name">store</h3>
+            <p class="project-desc">Shared pluggable persistence: a <code>KeyValueStore</code> interface with memory, Redis and custom backends used across the family.</p>
+            <div class="project-tags"><span class="tag">TypeScript</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/store" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- argus-cli -->
+          <article class="project reveal" data-tags="all ops">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m7 9 3 3-3 3M13 15h4"/></svg></div>
+              <div class="project-badges"><span class="badge badge-std">Tooling</span></div>
+            </div>
+            <h3 class="project-name">argus-cli</h3>
+            <p class="project-desc">Operator service manager: provision the config DB, build/install/start/stop/status/logs Argus services, manage sites and providers, inject credentials.</p>
+            <div class="project-tags"><span class="tag">TypeScript</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/argus-cli" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+          <!-- captcha-schema -->
+          <article class="project reveal" data-tags="all ops">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg></div>
+              <div class="project-badges"><span class="badge badge-std">Schema</span></div>
+            </div>
+            <h3 class="project-name">captcha-schema</h3>
+            <p class="project-desc">Canonical schema for the Argus CAPTCHA config database — pulled by the CLI on <code>db init</code> so every server reads the same source of truth.</p>
+            <div class="project-tags"><span class="tag">SQL</span></div>
+            <a class="project-link" href="https://github.com/Argus-Lib/captcha-schema" target="_blank" rel="noopener">View repository <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPTCHA spotlight -->
+    <section class="section spotlight" id="captcha">
+      <div class="container">
+        <div class="spotlight-grid">
+          <div class="spotlight-copy reveal">
+            <span class="eyebrow">Flagship</span>
+            <h2>CAPTCHA — verification you host yourself.</h2>
+            <p class="section-sub">Four challenge families, two interchangeable API servers that share one SQLite config, a standalone admin console and a drop-in inline web SDK.</p>
+            <ul class="check-list">
+              <li><span class="check">✓</span> <strong>Challenges</strong> — proof-of-work, slider, image (grid / text) and behavioral risk scoring</li>
+              <li><span class="check">✓</span> <strong>Node + Rust API servers</strong> — same HTTP contract, validated by shared vectors and cross-impl tests</li>
+              <li><span class="check">✓</span> <strong>Inline web SDK</strong> — <code>@argus-lib/captcha-web</code> renders directly in the host page, no iframe</li>
+              <li><span class="check">✓</span> <strong>Admin console</strong> — standalone Fastify + EJS, local SQLite or remote admin API</li>
+              <li><span class="check">✓</span> <strong>Operator CLI</strong> — <code>argus captcha db init</code>, <code>site add</code>, <code>service start all</code></li>
+            </ul>
+            <a class="btn btn-primary" href="https://github.com/Argus-Lib/captcha" target="_blank" rel="noopener">Read the CAPTCHA docs <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+
+          <div class="spotlight-visual reveal">
+            <div class="arch">
+              <div class="arch-row">
+                <div class="arch-node arch-host">Your app + <code>@argus-lib/captcha-web</code></div>
+              </div>
+              <div class="arch-arrow">HTTP API</div>
+              <div class="arch-row arch-servers">
+                <div class="arch-node arch-blue">
+                  <span class="arch-tag">Node</span>
+                  node-server · Fastify
+                </div>
+                <div class="arch-node arch-orange">
+                  <span class="arch-tag">Rust</span>
+                  rust-server · axum
+                </div>
+              </div>
+              <div class="arch-arrow">shared config</div>
+              <div class="arch-row arch-servers">
+                <div class="arch-node arch-sql">
+                  <span class="arch-tag">SQLite</span>
+                  sites · providers
+                </div>
+                <div class="arch-node arch-green">
+                  <span class="arch-tag">Admin</span>
+                  captcha-admin
+                </div>
+                <div class="arch-node arch-purple">
+                  <span class="arch-tag">CLI</span>
+                  argus captcha
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principles -->
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Philosophy</span>
+          <h2>Four rules, every project.</h2>
+        </div>
+        <div class="principles">
+          <div class="principle reveal"><span class="p-num">01</span><h3>Composable</h3><p>Category = directory = repo; language = sub-directory. Take one piece, skip the rest.</p></div>
+          <div class="principle reveal"><span class="p-num">02</span><h3>Open &amp; self-hostable</h3><p>No mandatory SaaS; bring your own keys and infra. Storage is always pluggable.</p></div>
+          <div class="principle reveal"><span class="p-num">03</span><h3>Correct by design</h3><p>Fail closed, constant-time secret comparisons, no secrets in logs, per-language parity enforced by shared vectors.</p></div>
+          <div class="principle reveal"><span class="p-num">04</span><h3>Honest</h3><p>Every project documents its limits — a heuristic is not a cryptographic boundary, and we say so.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get started -->
+    <section class="section" id="start">
+      <div class="container">
+        <div class="start-card reveal">
+          <div class="start-copy">
+            <span class="eyebrow">Get started</span>
+            <h2>Verify everything, in one command.</h2>
+            <p class="section-sub">Every project ships a <code>spec/</code> with language-neutral conformance vectors. Each port must reproduce the same results — <code>make conformance</code> proves it.</p>
+            <div class="start-actions">
+              <a class="btn btn-primary" href="https://github.com/Argus-Lib/captcha" target="_blank" rel="noopener">Start with captcha</a>
+              <a class="btn btn-ghost" href="https://github.com/Argus-Lib" target="_blank" rel="noopener">All repositories</a>
+              <a class="btn btn-ghost" href="https://github.com/Argus-Lib/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+            </div>
+          </div>
+          <pre class="start-code"><code><span class="c-dim"># run the conformance suite for any project</span>
+<span class="c-prompt">$</span> cd captcha
+<span class="c-prompt">$</span> make conformance
+
+<span class="c-dim"># or deploy the whole captcha stack</span>
+<span class="c-prompt">$</span> argus captcha db init --schema-repo ./captcha-schema
+<span class="c-prompt">$</span> argus captcha site add --origins https://app.example
+<span class="c-prompt">$</span> argus captcha service install all
+<span class="c-prompt">$</span> argus captcha service start all</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/argus.svg" width="30" height="30" alt="" />
+          <span class="brand-name">Argus<span class="brand-dim">-Lib</span></span>
+        </a>
+        <p>Open, self-hostable security-defense projects.<br />Security by design, not by obscurity.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <a href="https://github.com/Argus-Lib" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Argus-Lib/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        <a href="https://github.com/Argus-Lib/.github/blob/main/PROJECTS.md" target="_blank" rel="noopener">Project catalogue</a>
+      </div>
+      <div class="footer-col">
+        <h4>Projects</h4>
+        <a href="https://github.com/Argus-Lib/captcha" target="_blank" rel="noopener">captcha</a>
+        <a href="https://github.com/Argus-Lib/waf" target="_blank" rel="noopener">waf</a>
+        <a href="https://github.com/Argus-Lib/rate-limit" target="_blank" rel="noopener">rate-limit</a>
+        <a href="https://github.com/Argus-Lib/argus-cli" target="_blank" rel="noopener">argus-cli</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="https://github.com/Argus-Lib/.github/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0 license</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Argus-Lib · Released under Apache-2.0</span>
+      <span class="footer-made">Built in the open.</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
