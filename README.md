@@ -23,12 +23,16 @@ python3 -m http.server 8080
 
 ## Deploy
 
-GitHub Pages serves this repository's default branch root. Pushing to `main`
-publishes automatically once **Settings → Pages → Source: Deploy from a branch →
-`main` / `/ (root)`** is set in the repository settings.
+GitHub Pages serves this repository's default branch root. Push to `main`, then
+in **Settings → Pages** choose **Source: Deploy from a branch → `main` / `/ (root)`**
+(if it isn't picked up automatically for a `<org>.github.io` repo).
 
 Custom domain: add it under Settings → Pages → Custom domain (creates `CNAME`),
 then configure a CNAME DNS record pointing at `argus-lib.github.io`.
+
+```bash
+git push -u origin main      # first push creates github.com/Argus-Lib/Argus-Lib.github.io
+```
 
 ## Editing the catalogue
 
