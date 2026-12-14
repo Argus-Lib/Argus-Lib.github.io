@@ -9,7 +9,8 @@ GitHub Pages at **https://argus-lib.github.io/**.
 index.html          single-page site (hero, features, project catalogue, CAPTCHA spotlight, philosophy, get started)
 assets/style.css    dark glass-morphic design system (responsive)
 assets/app.js       nav, reveal-on-scroll, project filter, stat counters
-assets/argus.svg    organization logo
+assets/logo.jpg     organization logo (1024×1024 master)
+assets/logo-180.png favicon / apple-touch-icon (derived from logo.jpg)
 LICENSE             Apache-2.0
 .nojekyll           serve files verbatim (no Jekyll processing)
 ```

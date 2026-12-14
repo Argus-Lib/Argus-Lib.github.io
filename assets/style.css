@@ -167,6 +167,7 @@ svg {
 }
 .brand img {
   border-radius: 9px;
+  object-fit: cover;
   box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
 }
 .brand-dim {
@@ -580,7 +581,10 @@ h2 {
   background: none;
 }
 .project.featured .project-icon img {
+  width: 100%;
+  height: 100%;
   border-radius: 11px;
+  object-fit: cover;
 }
 .project-badges {
   display: flex;
